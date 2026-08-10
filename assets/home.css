@@ -1706,9 +1706,9 @@ section {
 }
 
 /* ------------------------------------------------------------------ */
-/* Section backgrounds — Experience + Selected Work                                 */
-/* Field image on ::before, white veil on ::after, children at          */
-/* z-index 2 — same pattern .intro and .films already use.              */
+/* Section backgrounds                                                  */
+/* Experience carries the drifting About Me field at a light weight;    */
+/* its own oil-canvas grain stays off so only one texture reads.        */
 /* ------------------------------------------------------------------ */
 
 .experience,
@@ -1724,36 +1724,26 @@ section {
   position: absolute;
   inset: -9%;
   z-index: 0;
+  background-image: url("images/hero-field.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  pointer-events: none;
-}
-
-.experience::before {
-  background-image: url("images/hero-field.jpg");
   transform: translate3d(-2.5%, -1%, 0) scale(1.08) skewX(-0.45deg);
   transform-origin: center;
   animation: about-field-drift 22s ease-in-out infinite alternate;
   opacity: 0.34;
+  pointer-events: none;
   will-change: transform;
 }
-
-
 
 .experience::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
+  background: rgba(255, 255, 255, 0.42);
   pointer-events: none;
 }
-
-.experience::after {
-  background: rgba(255, 255, 255, 0.42);
-}
-
-
 
 .experience > *,
 .work > * {
@@ -1809,9 +1799,9 @@ section {
 }
 
 /* ------------------------------------------------------------------ */
-/* Selected Work + Education — white field, neutral grain               */
-/* Both panels share one set of rules so they cannot drift apart. The   */
-/* field is drawn in CSS rather than sampled from a photo: a small jpeg */
+/* Selected Work + Education — grain fields                             */
+/* Work stays white with neutral grain; Education takes the blue bloom. */
+/* Both are drawn in CSS rather than sampled from a photo: a small jpeg */
 /* stretched across a full-width panel arrived soft and banded. A       */
 /* tiling fractal-noise dither supplies the stipple, masked over a      */
 /* coloured layer so it reads as texture rather than a grey wash, and   */
@@ -1863,6 +1853,27 @@ section {
   pointer-events: none;
 }
 
+/* Education — blue wash. Deep bloom low-left with a cyan lift at the
+   bottom corner, falling off to white on the right so the card and the
+   dark type over it stay legible. */
+.education::before {
+  background-image:
+    radial-gradient(52% 38% at 3% 98%, rgba(86, 214, 242, 0.2) 0%, rgba(86, 214, 242, 0) 70%),
+    radial-gradient(82% 76% at 10% 52%, #d8eaf9 0%, #e8f3fc 44%, #f4fafe 70%, rgba(255, 255, 255, 0) 88%),
+    linear-gradient(100deg, #fbfdff 0%, #ffffff 58%, #ffffff 100%);
+}
+
+/* Its grain: a copy of the bloom carved by the dither, over a flat neutral
+   base so the speckle carries across the white side too — the radials fade
+   out before the right edge and left that area untextured. */
+.education::after {
+  background-image:
+    radial-gradient(52% 38% at 3% 98%, rgba(22, 190, 232, 0.6) 0%, rgba(22, 190, 232, 0) 74%),
+    radial-gradient(82% 76% at 10% 52%, #5591d2 0%, #86b8e2 42%, #bcd8ee 70%, rgba(255, 255, 255, 0) 88%),
+    linear-gradient(100deg, #c6d1dd 0%, #d4dce6 52%, #dee4ec 100%);
+  opacity: 0.72;
+}
+
 .education > * {
   position: relative;
   z-index: 2;
@@ -1871,11 +1882,11 @@ section {
 /* Liquid glass card — a translucent surface that blurs and saturates the
    field behind it, a bright 1px rim, and a rim light on the inner
    bottom/right edge. Type stays dark: the reference this came from ran
-   white on a dark backdrop, this one sits on peach. */
+   white on a dark backdrop, this one sits on a light wash. */
 .education-card {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(2px) saturate(180%);
-  -webkit-backdrop-filter: blur(2px) saturate(180%);
+  background: rgba(255, 255, 255, 0.44);
+  backdrop-filter: blur(6px) saturate(180%);
+  -webkit-backdrop-filter: blur(6px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 2rem;
   box-shadow:
@@ -1911,7 +1922,7 @@ section {
 
 .education-card:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.58);
   box-shadow:
     0 14px 40px rgba(31, 38, 135, 0.26),
     inset 0 4px 20px rgba(255, 255, 255, 0.42);
