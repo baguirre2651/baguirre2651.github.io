@@ -1291,8 +1291,59 @@ section {
   overflow: hidden;
 }
 
+/* Slow, painterly field motion behind About Me. */
+.intro {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--white);
+}
 
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: -9%;
+  z-index: 0;
+  background-image: url("images/hero-field.jpg");
+  background-position: center;
+  background-size: cover;
+  transform: translate3d(-2.5%, -1%, 0) scale(1.08) skewX(-0.45deg);
+  transform-origin: center;
+  animation: about-field-drift 22s ease-in-out infinite alternate;
+  opacity: 0.76;
+  will-change: transform, filter;
+}
 
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.34) 46%, rgba(255, 255, 255, 0.48)),
+    rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.intro > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes about-field-drift {
+  0% {
+    transform: translate3d(-2.5%, -1%, 0) scale(1.08) skewX(-0.45deg);
+    filter: saturate(0.98) contrast(1.01);
+  }
+  50% {
+    transform: translate3d(1%, 0.8%, 0) scale(1.115) skewX(0.35deg);
+    filter: saturate(1.06) contrast(1.025);
+  }
+  100% {
+    transform: translate3d(2.8%, -0.4%, 0) scale(1.09) skewX(-0.2deg);
+    filter: saturate(1.01) contrast(1.015);
+  }
+}
 
 .hero__copy,
 .hero__media {
@@ -1656,12 +1707,10 @@ section {
 
 /* ------------------------------------------------------------------ */
 /* Section backgrounds                                                  */
-/* About Me, Experience, Selected Work and Education all share one      */
-/* field: a flat base plus a masked fractal-noise grain. Only the base   */
-/* colour differs per section, so the grain scale stays identical.       */
+/* Experience carries the drifting About Me field at a light weight;    */
+/* its own oil-canvas grain stays off so only one texture reads.        */
 /* ------------------------------------------------------------------ */
 
-.intro,
 .experience,
 .work {
   position: relative;
@@ -1670,9 +1719,32 @@ section {
   background-image: none;
 }
 
+.experience::before {
+  content: "";
+  position: absolute;
+  inset: -9%;
+  z-index: 0;
+  background-image: url("images/hero-field.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: translate3d(-2.5%, -1%, 0) scale(1.08) skewX(-0.45deg);
+  transform-origin: center;
+  animation: about-field-drift 22s ease-in-out infinite alternate;
+  opacity: 0.34;
+  pointer-events: none;
+  will-change: transform;
+}
 
+.experience::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+}
 
-.intro > *,
 .experience > *,
 .work > * {
   position: relative;
@@ -1745,8 +1817,6 @@ section {
   border-block-color: var(--line);
 }
 
-.intro::before,
-.experience::before,
 .work::before,
 .education::before {
   content: "";
@@ -1761,8 +1831,6 @@ section {
 }
 
 /* The grain: a grey bloom carved into speckles by the dither mask. */
-.intro::after,
-.experience::after,
 .work::after,
 .education::after {
   content: "";
@@ -1783,11 +1851,6 @@ section {
   -webkit-mask-repeat: repeat;
   opacity: 0.75;
   pointer-events: none;
-}
-
-/* About Me — a soft grey-white, one step down from the white panels. */
-.intro::before {
-  background-image: linear-gradient(100deg, #f1f3f6 0%, #f6f7fa 54%, #f3f5f8 100%);
 }
 
 /* Education — blue wash. Deep bloom low-left with a cyan lift at the
