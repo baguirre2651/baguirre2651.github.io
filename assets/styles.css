@@ -701,18 +701,6 @@ body {
     font-size: clamp(21px, 6.4vw, 28px);
   }
 
-  /* Night belongs to the skyline. As dusk deepens the title dissolves and
-     the stars drift off, so the city has the sky to itself; both come
-     back as the city fades at dawn. They run on the sky's own 19.3s
-     alternating clock, so they stay in step with it. */
-  #stars_bot-image {
-    animation: stars-away 19.3s linear infinite alternate;
-  }
-
-  header {
-    animation: title-away 19.3s linear infinite alternate;
-  }
-
   /* Row 3: the prompt just above the house */
 
   .center-text {
@@ -720,57 +708,101 @@ body {
   }
 }
 
-/* translate (not transform) so the stars keep their flipped orientation.
-   Timed against the sky (19.3s, played forward to night and back):
-   the title starts to dissolve as dusk deepens (50%) and is gone just
-   as the first city lights show (62%); the stars drift off a little
-   later and are gone when the sky reaches black (66.27%). At dawn the
-   same steps run backwards: the stars return as the sky lightens, then
-   the title once the city has faded. */
-@keyframes stars-away {
-  0%,
-  54% {
-    translate: 0 0;
-    opacity: 1;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-  }
-  66.27%,
-  100% {
-    translate: -10vw -5svh;
-    opacity: 0;
-  }
+/* The title, the stars and the prompt come and go with the sky.
+   The sky runs 19.3s to night and 19.3s back, so one full loop is 38.6s:
+   blue until about 5s, sun 6-12s, city 13-25s, sun again, blue from 36s.
+   - the title greets in the blue, leaves as the sun comes out, and is back
+     when the sky is blue again
+   - the stars leave after the title and return before it
+   - the prompt waits for a full loop, then shows once each time the day
+     comes round. Its clock starts at midnight (19.3s), which is what keeps
+     it hidden when the page opens.
+   translate, not transform: these are already placed with transform. */
+header {
+  animation: title-visits 38.6s linear infinite;
 }
 
-@keyframes title-away {
+#stars_bot-image {
+  animation: stars-visit 38.6s linear infinite;
+}
+
+.center-text {
+  animation: prompt-visits 38.6s linear 19.3s infinite backwards;
+}
+
+/* pointing at the house always brings its prompt up */
+body:has(#house-link:hover) .center-text,
+body:has(#house-link:focus-visible) .center-text {
+  opacity: 1 !important;
+}
+
+@keyframes title-visits {
   0%,
-  50% {
+  12.4% { /* 4.8s */
     translate: 0 0;
     opacity: 1;
     animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
-  62%,
-  100% {
+  17.1%, /* 6.6s */
+  88.6% { /* 34.2s */
     translate: 0 -3svh;
     opacity: 0;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
-}
-
-/* With reduced motion they fade out and back without travelling. */
-@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
-  #stars_bot-image,
-  header {
-    animation-name: fade-away;
-  }
-}
-
-@keyframes fade-away {
-  0%,
-  50% {
+  93.3%, /* 36s */
+  100% {
+    translate: 0 0;
     opacity: 1;
   }
-  62%,
-  100% {
+}
+
+@keyframes stars-visit {
+  0%,
+  19.4% { /* 7.5s */
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  27.2%, /* 10.5s */
+  80.3% { /* 31s */
+    translate: -10vw -5svh;
     opacity: 0;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  87%, /* 33.6s */
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+/* counted from midnight: 17.5s later is 36.8s into the loop */
+@keyframes prompt-visits {
+  0%,
+  45.3% {
+    translate: 0 -8px;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  47.9%, /* 37.8s */
+  61.7% { /* 4.5s into the next loop, before the sky turns orange */
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  64.8%,
+  100% {
+    translate: 0 -8px;
+    opacity: 0;
+  }
+}
+
+/* With reduced motion they fade without travelling. */
+@media (prefers-reduced-motion: reduce) {
+  header,
+  #stars_bot-image,
+  .center-text {
+    translate: 0 0 !important;
   }
 }
 
