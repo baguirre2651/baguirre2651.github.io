@@ -714,9 +714,9 @@ body {
    - the title greets in the blue, leaves as the sun comes out, and is back
      when the sky is blue again
    - the stars leave after the title and return before it
-   - the prompt waits for a full loop, then shows once each time the day
-     comes round. Its clock starts at midnight (19.3s), which is what keeps
-     it hidden when the page opens.
+   - the prompt gives a short hint on opening, just after the title has
+     greeted, then shows once each time the day comes round. Its clock is
+     counted from midnight, so it starts half a loop in (-19.3s).
    translate, not transform: these are already placed with transform. */
 header {
   animation: title-visits 38.6s linear infinite;
@@ -727,7 +727,7 @@ header {
 }
 
 .center-text {
-  animation: prompt-visits 38.6s linear 19.3s infinite backwards;
+  animation: prompt-visits 38.6s linear -19.3s infinite, prompt-opening 2s;
 }
 
 /* pointing at the house always brings its prompt up */
@@ -770,6 +770,20 @@ body:has(#house-link:focus-visible) .center-text {
     animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
   87%, /* 33.6s */
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+/* holds the prompt back while the title greets, once, when the page opens */
+@keyframes prompt-opening {
+  0%,
+  55% {
+    translate: 0 -8px;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
   100% {
     translate: 0 0;
     opacity: 1;
