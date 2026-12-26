@@ -1432,8 +1432,9 @@ section {
   animation-delay: -160ms;
 }
 
-.dd-scene:not(.is-live) .dd-boil > image {
-  animation: none;  /* a hidden scene holds still; its motion starts again when it comes on */
+.dd-scene:not(.is-live) .dd-boil > image,
+.dd-scene.is-loading .dd-boil > image {
+  animation: none;  /* a hidden scene, or one still loading, holds still on its first frames */
 }
 
 @keyframes dd-boil {

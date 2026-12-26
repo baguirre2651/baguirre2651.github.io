@@ -29,9 +29,37 @@
   // front; each is fetched a beat before it plays.
   function wake(root) {
     Array.prototype.forEach.call(root.querySelectorAll('[data-href]'), function (img) {
+      var worn = img.closest('[data-outfit]');
+      if (worn && worn !== root && !worn.classList.contains('is-on')) return;  // outfits he isn't wearing load in wear()
       img.setAttribute('href', img.getAttribute('data-href'));
       img.removeAttribute('data-href');
     });
+  }
+
+  // Calls done once every image the scene is using has arrived (or failed),
+  // or after 12 seconds. Until then a scene holds on its first frames
+  // (is-loading): on a phone's connection its boil would blink with holes.
+  function whenLoaded(scene, done) {
+    wake(scene);
+    var urls = {}, left = 1, finished = false;
+    function finish() { if (!finished) { finished = true; done(); } }
+    function one() { left -= 1; if (!left) finish(); }
+    Array.prototype.forEach.call(scene.querySelectorAll('image[href]'), function (img) {
+      var url = img.getAttribute('href');
+      if (urls[url]) return;
+      urls[url] = true;
+      left += 1;
+      var probe = new Image();
+      probe.onload = probe.onerror = one;
+      probe.src = url;
+    });
+    setTimeout(finish, 12000);
+    one();
+  }
+  function settle(scene) {
+    if (scene.settled) return;
+    scene.classList.add('is-loading');
+    whenLoaded(scene, function () { scene.settled = true; scene.classList.remove('is-loading'); });
   }
 
   // ---- outfits: the home scene holds one group per outfit
@@ -95,7 +123,7 @@
     current = i;
     if (prev && i === 0) wear(outfit + 1);  // each time round, a new outfit
     doodle.setAttribute('data-beat', next.name);
-    wake(next.scene);
+    settle(next.scene);
     if (prev && prev.scene !== next.scene) {
       var old = prev.scene;
       old.classList.add('is-leaving');  // stays put under the new scene while it fades in
@@ -117,9 +145,15 @@
   var timer = null, onScreen = false, held = false, frozen = false;
   function schedule() {
     clearTimeout(timer);
-    if (onScreen) wake(beats[(current + 1) % beats.length].scene);  // the next scene loads while this one plays, or before a tap
+    var from = current, next = (current + 1) % beats.length;
+    if (onScreen) settle(beats[next].scene);  // the next scene loads while this one plays, or before a tap
     if (!calm && !frozen && onScreen && !held && !document.hidden) {
-      timer = setTimeout(function () { show((current + 1) % beats.length); schedule(); }, 5000);
+      timer = setTimeout(function go() {
+        if (current !== from) return;
+        if (!beats[next].scene.settled) { timer = setTimeout(go, 200); return; }  // still arriving: stay here a little longer
+        show(next);
+        schedule();
+      }, 5000);
     }
   }
   function advance() { show((current + 1) % beats.length); schedule(); }
