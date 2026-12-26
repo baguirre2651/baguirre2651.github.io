@@ -319,6 +319,7 @@ body {
     width: 8%;
     z-index: 9999;
     transition: all 1s ease-out; /* add transition property */
+    animation: blink 5s infinite;
     cursor: pointer;
   }
 
@@ -541,7 +542,29 @@ body {
   bottom: -1px;
 }
 
+/* Portrait phones.
+   The ground is the desktop composition itself: every layer keeps its
+   desktop percentages, measured against a 16:10 stage that is scaled
+   uniformly, centred on the house and anchored to the bottom of the
+   screen. Scaling the stage as one piece keeps the flower beds tucked
+   around the road and the road, walker and house in their desktop
+   proportions. The stage is capped at 2.5 screen widths so the whole road
+   stays in frame, which also leaves the sky taller than on desktop; the
+   sky pieces are sized to the screen width and laid out in three rows
+   inside it: clock, sun and cloud; stars and title; the prompt over the
+   house. */
 @media (max-width: 700px) {
+  :root {
+    --stage-h: min(100svh, 156.25vw);
+    --stage-w: calc(1.6 * var(--stage-h));
+    --stage-x: calc(50vw - 0.5 * var(--stage-w));
+    --stage-top: calc(100svh - var(--stage-h));
+    --stage-scale: calc(var(--stage-w) / 1440);
+    --horizon: calc(100svh - 0.5 * var(--stage-h));
+    --sky-top: 34px;
+    --sky-h: calc(var(--horizon) - var(--sky-top));
+  }
+
   html {
     width: 100vw;
     min-height: 100svh;
@@ -562,122 +585,202 @@ body {
     width: 100vw;
   }
 
-  .container {
+  .container,
+  .night-city {
     left: 0;
-    right: 0;
     width: 100vw;
-    height: 50svh;
+    height: var(--horizon);
   }
 
-  header {
-    right: auto;
-    left: 0;
-    width: 100%;
-    top: 31%;
-    font-size: 22px;
-    text-align: center;
+  /* Ground */
+
+  #shapes-image {
+    left: var(--stage-x);
+    width: var(--stage-w);
+    height: calc(0.8 * var(--stage-h));
   }
 
-  h1,
-  h2 {
-    font-size: 26px;
+  #flowers-image {
+    left: calc(var(--stage-x) + 0.24 * var(--stage-w));
+    width: calc(0.5 * var(--stage-w));
+    height: calc(0.6 * var(--stage-h));
   }
 
-  header h1 {
-    transform: translateX(0);
+  #flowers-image2 {
+    left: calc(var(--stage-x) + 0.74 * var(--stage-w));
+    width: calc(0.59 * var(--stage-w));
+    height: calc(0.5 * var(--stage-h));
   }
 
-  header h2 {
-    display: block;
-    transform: translateX(27vw);
-    margin-top: 4px;
+  #walk,
+  #figure {
+    left: calc(var(--stage-x) + 0.54 * var(--stage-w));
   }
 
-  .center-text {
-    top: 35%;
+  #walk {
+    top: calc(var(--stage-top) + 0.655 * var(--stage-h));
+    width: calc(0.27 * var(--stage-w));
+    height: calc(0.311 * var(--stage-h));
+  }
+
+  #figure {
+    top: calc(var(--stage-top) + 0.72 * var(--stage-h));
+    width: calc(0.04 * var(--stage-w));
+    height: calc(0.22 * var(--stage-h));
+  }
+
+  #floimage {
+    top: calc(var(--stage-top) + 0.58 * var(--stage-h));
+    left: calc(var(--stage-x) + 0.445 * var(--stage-w));
+    width: calc(0.6 * var(--stage-w));
+    height: calc(0.24 * var(--stage-h));
+  }
+
+  #image2 {
+    top: calc(var(--stage-top) + 0.65 * var(--stage-h));
+    left: calc(var(--stage-x) - 0.1 * var(--stage-w));
+    width: calc(0.6 * var(--stage-w));
+    height: calc(0.2 * var(--stage-h));
   }
 
   .house {
-    width: clamp(52px, 13vw, 72px);
-  }
-
-  .night-city {
-    width: 100vw;
-    height: 50svh;
-  }
-
-  #sun {
-    top: 17%;
-    width: min(94vw, 600px);
-  }
-
-  .moon {
-    top: 10%;
-    width: clamp(68px, 21vw, 92px);
+    bottom: calc(0.5 * var(--stage-h));
+    width: calc(80 * var(--stage-scale));
   }
 
   .house:hover {
     transform: translate(-10px, 110px) scale(5.2);
   }
 
-  #walk {
-    width: 64vw;
-    height: auto;
-    top: 63%;
-    left: 53%;
+  /* Sky, row 1: clock, sun, cloud */
+
+  #clock-image {
+    top: calc(var(--sky-top) + 0.07 * var(--sky-h));
+    left: 5vw;
+    width: 15vw;
+    transform: none;
   }
 
-  #figure {
-    width: 10vw;
-    height: auto;
-    top: 72%;
-    left: 53%;
+  #sun {
+    top: calc(var(--sky-top) + 0.06 * var(--sky-h));
+    width: 74vw;
   }
 
-  #flowers-image,
-  #flowers-image2,
-  #floimage,
-  #image2 {
-    object-fit: cover;
-    object-position: center bottom;
-  }
-
-  #shapes-image {
-    left: 0;
-    width: 100vw;
-    height: 80svh;
-  }
-
-  #flowers-image,
-  #flowers-image2 {
-    width: 68vw;
-    height: 54svh;
-  }
-
-  #flowers-image {
-    left: 26%;
-  }
-
-  #flowers-image2 {
-    left: 78%;
-  }
-
-  #floimage {
-    top: 63%;
-    left: 50%;
-    width: 115vw;
-    height: 30svh;
+  .moon {
+    top: calc(var(--sky-top) + 0.06 * var(--sky-h));
+    width: 20vw;
     transform: translateX(-50%);
   }
 
-  #image2 {
-    top: auto;
+  #cloud-image {
+    top: calc(var(--sky-top) + 0.02 * var(--sky-h));
+    right: -5vw;
+    width: 40vw;
+    animation-name: sway-left;
+  }
+
+  /* Row 2: stars on the left, title on the right */
+
+  #stars_bot-image {
+    top: calc(var(--sky-top) + 0.39 * var(--sky-h));
     right: auto;
-    bottom: -1px;
-    left: 50%;
-    width: 122vw;
-    height: 24svh;
-    transform: translateX(-50%);
+    left: 5vw;
+    width: 26vw;
+    height: auto;
+    aspect-ratio: 200 / 90;
+  }
+
+  header {
+    top: calc(var(--sky-top) + 0.35 * var(--sky-h));
+    right: 6vw;
+    transform: none;
+  }
+
+  h1,
+  h2 {
+    font-size: clamp(21px, 6.4vw, 28px);
+  }
+
+  /* Night belongs to the skyline. As dusk deepens the title dissolves and
+     the stars drift off, so the city has the sky to itself; both come
+     back as the city fades at dawn. They run on the sky's own 19.3s
+     alternating clock, so they stay in step with it. */
+  #stars_bot-image {
+    animation: stars-away 19.3s linear infinite alternate;
+  }
+
+  header {
+    animation: title-away 19.3s linear infinite alternate;
+  }
+
+  /* Row 3: the prompt just above the house */
+
+  .center-text {
+    top: calc(var(--horizon) - 83 * var(--stage-scale) - 30px);
+  }
+}
+
+/* translate (not transform) so the stars keep their flipped orientation.
+   Timed against the sky (19.3s, played forward to night and back):
+   the title starts to dissolve as dusk deepens (50%) and is gone just
+   as the first city lights show (62%); the stars drift off a little
+   later and are gone when the sky reaches black (66.27%). At dawn the
+   same steps run backwards: the stars return as the sky lightens, then
+   the title once the city has faded. */
+@keyframes stars-away {
+  0%,
+  54% {
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  66.27%,
+  100% {
+    translate: -10vw -5svh;
+    opacity: 0;
+  }
+}
+
+@keyframes title-away {
+  0%,
+  50% {
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  62%,
+  100% {
+    translate: 0 -3svh;
+    opacity: 0;
+  }
+}
+
+/* With reduced motion they fade out and back without travelling. */
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  #stars_bot-image,
+  header {
+    animation-name: fade-away;
+  }
+}
+
+@keyframes fade-away {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sway-left {
+  0%,
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
+  50% {
+    transform: translateX(-60vw) scaleY(0.95);
   }
 }
 

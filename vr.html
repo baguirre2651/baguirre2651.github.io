@@ -310,11 +310,25 @@
             }
         }
 
+        /* Portrait phones. The scene is a journey: the singer starts by
+           the tree and walks the bridge to a castle far off on the right.
+           Sprites share one scale taken from the screen width, small enough
+           that a long stretch of bridge stays open between singer and
+           castle, and the bridge band is shorter than on desktop so more of
+           its span shows. */
         @media (max-width: 700px) {
             :root {
-                --bridge-height: 52svh;
-                --character-width: clamp(86px, 17vw, 118px);
-                --castle-height: clamp(280px, 44svh, 400px);
+                --scale: calc(100vw / 820);
+                --bridge-height: 40svh;
+                --character-width: max(40px, calc(86 * var(--scale)));
+                --castle-height: calc(414 * var(--scale));
+                --castle-width: calc(var(--castle-height) * 0.69);
+                --castle-right: 5vw;
+                --tree-width: max(56px, calc(115 * var(--scale)));
+                --sun-left: calc(var(--tree-width) + 7vw);
+                --sun-width: max(54px, calc(101 * var(--scale)));
+                --walk-start: calc(var(--tree-width) * 0.55);
+                --walk-end: calc(100vw - var(--castle-right) - var(--castle-width) * 0.78 - var(--character-width) * 0.5);
             }
 
             html,
@@ -330,73 +344,83 @@
                 height: 100svh;
             }
 
+            #bridge {
+                background-position: 42% top;
+            }
+
             #sun {
-                top: calc(0.5% + 28px);
-                left: 7%;
-                width: 128px;
+                top: calc(34px + 5svh);
+                left: var(--sun-left);
+                width: var(--sun-width);
             }
 
             #tree-image {
-                width: 120px;
+                width: var(--tree-width);
+            }
+
+            #corner-image,
+            #mystar-image {
+                left: var(--walk-start);
+            }
+
+            #corner-image {
+                transform: translateY(2svh);
+            }
+
+            #mystar-image,
+            #notes-image {
+                width: max(40px, calc(86 * var(--scale)));
+            }
+
+            #notes-image {
+                bottom: calc(var(--bridge-top) + 5svh);
+                left: calc(var(--walk-start) + var(--character-width));
             }
 
             #castle-link {
-                right: 24vw;
-                bottom: var(--bridge-top);
-                transform: translateY(5vh);
+                right: var(--castle-right);
+                transform: translateY(3svh);
+            }
+
+            .lightning {
+                top: calc(34px + 8svh);
+                right: calc(var(--castle-right) + var(--castle-width) * 0.55);
+                width: calc(115 * var(--scale));
             }
 
             .speech-bubble {
-                right: 26vw;
-                bottom: calc(var(--bridge-top) + 37vh - 34px);
+                right: calc(var(--castle-right) - 2vw);
+                bottom: calc(var(--bridge-top) + var(--castle-height) * 0.84);
+                padding: 8px 12px;
+                font-size: 12px;
             }
 
             #stars_bot-image {
-                top: 28px;
-                left: 68%;
-                width: 160px;
+                top: calc(34px + 15svh);
+                left: calc(var(--sun-left) + var(--sun-width) + 10vw);
+                width: calc(150 * var(--scale));
             }
 
             #star2-image {
-                top: 7%;
-                right: -3%;
-                width: 150px;
+                top: auto;
+                right: 2vw;
+                bottom: calc(var(--bridge-top) + var(--castle-height) * 0.45);
+                width: calc(110 * var(--scale));
             }
 
             @keyframes walk-right {
-                0% {
-                    left: 28vw;
-                }
-                50% {
-                    left: 28vw;
-                }
-                100% {
-                    left: 28vw;
-                }
+                0%, 100% { left: var(--walk-start); }
+                50% { left: var(--walk-end); }
             }
 
             @keyframes walk-right-star {
-                0% {
-                    left: 30vw;
-                }
-                50% {
-                    left: 30vw;
-                }
-                100% {
-                    left: 30vw;
-                }
+                0%, 100% { left: var(--walk-start); }
+                50% { left: var(--walk-end); }
             }
 
             @keyframes note-right {
-                0% {
-                    left: 39vw;
-                }
-                50% {
-                    left: 39vw;
-                }
-                100% {
-                    left: 39vw;
-                }
+                0%, 100% { left: calc(var(--walk-start) + var(--character-width)); }
+                50% { left: calc(var(--walk-end) - var(--character-width) * 0.4); }
             }
         }
     </style>

@@ -4,22 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Website</title>
-  <link rel="stylesheet" type="text/css" href="assets/styles.css">
+  <link rel="stylesheet" type="text/css" href="assets/styles.css?v=4">
   <link href="https://fonts.googleapis.com/css?family=Raleway:400,700" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    #clock-image {
-      position: absolute;
-      top: 15%;
-      left: 30px;
-      transform: translateY(-50%);
-      width: 8%;
-      z-index: 9999;
-      transition: all 1s ease-out;
-      animation: blink 5s infinite;
-      cursor: pointer; /* Add cursor style to indicate it is clickable */
-    }
-
     #sound-button {
       position: fixed;
       bottom: 20px;
@@ -102,12 +90,50 @@
 </audio>
 
 <!-- Lady Love Song Audio Element -->
-<audio id="lady_love_song" preload="none">
+<audio id="lady_love_song" preload="auto">
   <source src="assets/music/LadyLove.mp3" type="audio/mp3">
 </audio>
 
 
 <script>
+    // Lady Love starts as the page opens, but only on the first visit in a
+    // session: coming back to the landing from another page stays quiet.
+    // Browsers refuse sound until the visitor has interacted with the page, so
+    // if that first attempt is refused the song starts on the first tap, click
+    // or key press instead. The click that comes from that same tap is then
+    // ignored by the toggles below, so it doesn't pause the song it just started.
+    let ignoreClicksUntil = 0;
+    const clickIsFromStartingTap = () => performance.now() < ignoreClicksUntil;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const ladyLove = document.getElementById("lady_love_song");
+        if (!ladyLove) return;
+        const STARTED = 'ladyLoveStarted';
+        try {
+            if (sessionStorage.getItem(STARTED) === '1') return;
+        } catch (e) { /* storage blocked: behave as a first visit */ }
+        ladyLove.addEventListener('play', () => {
+            try { sessionStorage.setItem(STARTED, '1'); } catch (e) {}
+        }, { once: true });
+        const songKeys = ['r', 'q', 'l']; // these keys play their own songs
+        const gestures = ['click', 'touchend', 'keydown'];
+
+        const startOnGesture = (event) => {
+            if (event.type === 'keydown' && songKeys.includes(event.key.toLowerCase())) return;
+            gestures.forEach((type) => window.removeEventListener(type, startOnGesture, true));
+            if (!ladyLove.paused) return;
+            ignoreClicksUntil = performance.now() + 500;
+            ladyLove.play().catch(() => {});
+        };
+
+        const attempt = ladyLove.play();
+        if (attempt && attempt.catch) {
+            attempt.catch(() => {
+                gestures.forEach((type) => window.addEventListener(type, startOnGesture, true));
+            });
+        }
+    });
+
     // Dedicated sound button (bottom-left) toggles Lady Love without triggering
     // the whole-window click handler below.
     window.addEventListener('DOMContentLoaded', () => {
@@ -126,6 +152,7 @@
 
         soundButton.addEventListener('click', (event) => {
             event.stopPropagation();
+            if (clickIsFromStartingTap()) return;
             if (ladyLove.paused) {
                 ladyLove.play();
             } else {
@@ -140,6 +167,7 @@
 
     // Handle click to play or pause Lady Love song
     window.addEventListener('click', () => {
+        if (clickIsFromStartingTap()) return;
         const audioElement = document.getElementById("lady_love_song");
 
         if (audioElement.paused) {
@@ -190,10 +218,14 @@
     window.addEventListener('DOMContentLoaded', () => {
         const houseLink = document.getElementById('house-link');
         const hoverText = document.getElementById('hover-text');
-        if (houseLink && hoverText) {
-            houseLink.addEventListener('mouseenter', () => { hoverText.textContent = 'Click'; });
-            houseLink.addEventListener('mouseleave', () => { hoverText.textContent = 'Hover'; });
+        if (!houseLink || !hoverText) return;
+        // Touch screens can't hover, so the prompt names the gesture that works there.
+        if (!window.matchMedia('(hover: hover)').matches) {
+            hoverText.textContent = 'Tap';
+            return;
         }
+        houseLink.addEventListener('mouseenter', () => { hoverText.textContent = 'Click'; });
+        houseLink.addEventListener('mouseleave', () => { hoverText.textContent = 'Hover'; });
     });
 
 </script>

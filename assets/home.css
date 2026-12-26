@@ -1,4 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap");
+/* NB International ships in one weight, so hierarchy on this page comes
+   from size, tracking and colour; font-synthesis stays off so the browser
+   never fakes a bold. */
+@font-face {
+  font-family: "NB International";
+  src: url("fonts/nb-international-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --white: #ffffff;
@@ -10,14 +19,15 @@
   --text: #000000;
   --muted: #59616f;
   --line: #e2e8f0;
+  --ink: #1d2657;
   --max: 1080px;
 
   /* Type — one Swiss grotesque, one scale.
      hero > section heading > card title > label. */
-  --font: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --fs-hero: clamp(2.1rem, 3.6vw, 3.5rem);
-  --fs-section: clamp(1.85rem, 3.1vw, 2.9rem);
-  --fs-card: clamp(1.3rem, 2vw, 1.85rem);
+  --font: "NB International", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fs-hero: clamp(2.5rem, 5vw, 4.6rem);
+  --fs-section: clamp(2.1rem, 3.8vw, 3.4rem);
+  --fs-card: clamp(1.35rem, 2.1vw, 1.95rem);
   --fs-sub: clamp(1.05rem, 1.5vw, 1.3rem);
   --fs-label: 0.76rem;
   --pad: clamp(1.25rem, 4vw, 4rem);
@@ -38,6 +48,7 @@ body {
   background: var(--white);
   color: var(--text);
   font-family: var(--font);
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -87,7 +98,7 @@ h1 {
   max-width: 640px;
   color: var(--navy);
   font-size: clamp(2rem, 3.4vw, 3.35rem);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.08;
   letter-spacing: 0;
 }
@@ -96,7 +107,7 @@ h2 {
   margin-bottom: 0.85rem;
   color: var(--navy);
   font-size: clamp(1.35rem, 1.8vw, 1.85rem);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.2;
   letter-spacing: 0;
 }
@@ -131,7 +142,7 @@ p {
 .brand {
   color: var(--white);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 400;
 }
 
 .site-nav {
@@ -144,7 +155,7 @@ p {
   position: relative;
   color: rgba(255, 255, 255, 0.78);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
 }
 
@@ -212,7 +223,7 @@ section {
   margin-bottom: 1rem;
   color: var(--blue);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -241,7 +252,7 @@ section {
   background: var(--white);
   color: var(--navy-2);
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .hero__media {
@@ -344,7 +355,7 @@ section {
   border-radius: 999px;
   font-family: var(--font);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 400;
   box-shadow: 0 10px 24px rgba(37, 6, 173, 0.2);
 }
 
@@ -400,7 +411,7 @@ section {
   margin: 0 auto 1.3rem;
   color: var(--muted);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 400;
   text-transform: uppercase;
 }
 
@@ -440,7 +451,7 @@ section {
   margin: 0;
   font-family: var(--font);
   font-size: clamp(2rem, 3.2vw, 3.2rem);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.02em;
 }
 
@@ -476,12 +487,12 @@ section {
   color: var(--navy);
   font-family: var(--font);
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 400;
 }
 
 .about-copy a {
   color: var(--blue);
-  font-weight: 800;
+  font-weight: 400;
 }
 
 .about-details {
@@ -493,13 +504,13 @@ section {
 .about-details p {
   margin: 0;
   color: var(--text);
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .about-details span {
   color: var(--blue);
   font-family: var(--font);
-  font-weight: 800;
+  font-weight: 400;
 }
 
 .intro__photo {
@@ -526,7 +537,7 @@ section {
   padding: 0.72rem 1rem;
   border-radius: 8px;
   font-size: 0.92rem;
-  font-weight: 800;
+  font-weight: 400;
 }
 
 .button--dark {
@@ -597,13 +608,10 @@ section {
   align-items: start;
   padding: 1rem 0;
   border-bottom: 1px solid var(--line);
-  transition:
-    background-color 180ms ease,
-    padding-left 180ms ease;
+  transition: background-color 180ms ease;
 }
 
 .work-row:hover {
-  padding-left: 0.5rem;
   background: linear-gradient(90deg, rgba(21, 93, 252, 0.055), transparent 55%);
 }
 
@@ -621,7 +629,7 @@ section {
   padding-top: 0.18rem;
   color: var(--muted);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 400;
   text-transform: uppercase;
 }
 
@@ -629,7 +637,7 @@ section {
   color: var(--navy);
   font-family: var(--font);
   font-size: clamp(1.12rem, 1.65vw, 1.45rem);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.15;
 }
 
@@ -677,7 +685,7 @@ section {
   margin: 0;
   color: var(--navy);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 400;
   text-transform: uppercase;
 }
 
@@ -696,7 +704,7 @@ section {
   background: transparent;
   color: var(--muted);
   font-size: 0.98rem;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .skill-cloud img {
@@ -709,7 +717,7 @@ section {
   content: "/";
   margin-left: 0.25rem;
   color: #b5c0cf;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .skill-cloud span:last-child::after {
@@ -723,10 +731,21 @@ section {
   padding: clamp(1.5rem, 3vw, 2.5rem) 0;
   background: transparent;
   border: 0;
-  border-top: 1px solid rgba(6, 24, 49, 0.34);
   border-radius: 0;
   box-shadow: none;
-  transition: border-color 220ms ease;
+}
+
+.timeline-row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(6, 24, 49, 0.34);
+  transform: scaleX(var(--rule, 1));
+  transform-origin: left center;
+  transition: background-color 220ms ease;
 }
 
 .timeline-row:nth-child(-n + 2) {
@@ -734,12 +753,15 @@ section {
   display: grid;
   grid-template-columns: minmax(140px, 190px) minmax(0, 1fr);
   gap: clamp(1.5rem, 5vw, 4rem);
-  border-top-width: 2px;
-  border-top-color: var(--navy);
 }
 
-.timeline-row:hover {
-  border-color: var(--blue);
+.timeline-row:nth-child(-n + 2)::after {
+  height: 2px;
+  background: var(--navy);
+}
+
+.timeline-row:hover::after {
+  background: var(--blue);
 }
 
 .timeline-row::before {
@@ -750,8 +772,10 @@ section {
   color: rgba(6, 24, 49, 0.2);
   font-family: var(--font);
   font-size: clamp(2.8rem, 5vw, 4.5rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1;
+  opacity: var(--numeral, 1);
+  transform: translateY(calc((1 - var(--numeral, 1)) * 0.4em));
   pointer-events: none;
 }
 
@@ -769,7 +793,7 @@ section {
   border-radius: 0;
   font-family: var(--font);
   font-size: 0.68rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -783,7 +807,7 @@ section {
   color: var(--navy);
   font-family: var(--font);
   font-size: clamp(1.5rem, 2.5vw, 2.35rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
@@ -793,14 +817,14 @@ section {
   color: var(--navy);
   font-family: var(--font);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: 0.025em;
   text-transform: uppercase;
 }
 
 .timeline-row p a {
   color: var(--blue);
-  font-weight: 800;
+  font-weight: 400;
   white-space: nowrap;
 }
 
@@ -823,7 +847,7 @@ section {
   border-radius: 0;
   font-family: var(--font);
   font-size: 0.64rem;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: 0.12em;
   line-height: 1;
   text-transform: uppercase;
@@ -847,6 +871,7 @@ section {
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible; /* the jelly can bulge past its box as it wobbles */
 }
 
 .btt__path {
@@ -861,7 +886,7 @@ section {
   color: #fff;
   font-family: var(--font);
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: 0.02em;
   white-space: nowrap;
   opacity: 0;
@@ -881,7 +906,7 @@ section {
 }
 
 .gsap-active .site-footer {
-  padding-bottom: 104px;
+  padding-bottom: 148px; /* clear of the hill even mid-wobble */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -972,7 +997,7 @@ section {
   color: var(--blue);
   font-family: var(--font);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: 0.01em;
   text-transform: uppercase;
 }
@@ -1079,7 +1104,7 @@ section {
   color: var(--white);
   font-family: var(--font);
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 400;
 }
 
 .film-slide__meta {
@@ -1090,7 +1115,7 @@ section {
   color: rgba(255, 255, 255, 0.72);
   font-family: var(--font);
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0;
@@ -1119,7 +1144,7 @@ section {
   color: var(--muted);
   font-family: var(--font);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   opacity: 0.55;
@@ -1127,34 +1152,69 @@ section {
 
 @media (max-width: 720px) {
   .film-rail {
-    grid-template-columns: 1fr;
-    max-width: 360px;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    gap: 0.9rem;
+    max-width: none;
+    margin: 0 calc(-1 * var(--pad));
+    padding: 0.25rem var(--pad) 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+
+  .film-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .film-slide {
+    scroll-snap-align: start;
+  }
+
+  .film-slide__title {
+    bottom: 1.6rem;
+  }
+
+  .film-slide__meta {
+    opacity: 1;
+    transform: none;
   }
 }
 
 .contact {
-  background: var(--navy);
-  color: var(--white);
-  padding-top: 4.5rem;
-  padding-bottom: 4.5rem;
+  padding: clamp(3.5rem, 7vw, 6rem) 0 0;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.contact__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
 }
 
 .contact h2 {
-  max-width: 740px;
-  color: var(--white);
+  margin-bottom: 1.1rem;
+  color: var(--navy);
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
 }
 
 .contact .kicker {
-  color: #78a7ff;
+  color: var(--blue);
 }
 
 .contact-link {
   display: inline-block;
   margin-top: 0.3rem;
-  color: var(--white);
+  color: var(--navy);
   font-family: var(--font);
   font-size: clamp(1.15rem, 2.8vw, 2rem);
-  font-weight: 800;
+  font-weight: 400;
   border-bottom: 2px solid var(--blue);
 }
 
@@ -1188,6 +1248,278 @@ section {
   object-fit: contain;
 }
 
+/* The closing drawing is painted the way the site's own drawings were:
+   MS Paint spray can and round brush, like doodle.gif in the vlogs section,
+   with the real stars, moon, clock, house and city laid on top. The
+   visitor's clock decides whether it opens on GM or GN; the sun or moon
+   swaps them. */
+.doodle {
+  max-width: var(--max);
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding: 0 var(--pad) clamp(4rem, 8vw, 6.5rem);
+}
+
+.doodle__card {
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px rgba(6, 24, 49, 0.08);
+}
+
+.doodle__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dd-paint {
+  image-rendering: pixelated;
+}
+
+.dd-day,
+.dd-night {
+  transition: opacity 700ms ease;
+}
+
+.dd-night,
+.doodle[data-beat="gn"] .dd-day {
+  opacity: 0;
+}
+
+.doodle[data-beat="gn"] .dd-night {
+  opacity: 1;
+}
+
+/* Scenes: assets/doodle.js steps through the painter's scene groups. The
+   incoming scene fades in on top while the outgoing one waits underneath,
+   then hides, so a hidden scene's links can't take focus. Without the
+   script the first scene (Hi) shows. */
+.dd-scene {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.dd-scene.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 700ms ease;
+}
+
+.dd-scene.is-leaving {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+/* Only one outfit at a time; the first is worn until the script swaps. */
+.dd-outfit:not(.is-on),
+[data-outfit]:not(.is-on) {
+  display: none;
+}
+
+/* Rotations turn about a pivot the painter writes into the drawing. */
+.dd-pivot {
+  transform-box: view-box;
+}
+
+/* An empty part of any later scene moves the drawing on when tapped. */
+.dd-next {
+  cursor: pointer;
+}
+
+.dd-scene:not(.dd-scene-home) image {
+  pointer-events: none;
+}
+
+.dd-toggle,
+.dd-me {
+  cursor: pointer;
+}
+
+.dd-link image {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 200ms ease;
+}
+
+.dd-link:hover image,
+.dd-link:focus-visible image {
+  transform: translateY(-4px) scale(1.06);
+}
+
+/* The house and the clock say where they lead when you point at them: yellow
+   with a navy pen edge, like the drawn stars. Phones can't point, so there
+   they always show. */
+.dd-label {
+  font-family: var(--font);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  fill: #fdd300;
+  stroke: #20335c;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.dd-link:hover .dd-label,
+.dd-link:focus-visible .dd-label {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .dd-label {
+    opacity: 1;
+  }
+}
+
+.dd-toggle:focus-visible,
+.dd-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* At night I sing like the castle scene's singer; the notes drift. */
+.dd-notes image {
+  animation: dd-notes 2.6s ease-in-out infinite;
+}
+
+@keyframes dd-notes {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* The last note has caught on the moon's tip and swings from it. */
+.dd-hooked image {
+  transform-box: view-box;
+  transform-origin: 253px 95px;
+  animation: dd-swing 3.2s ease-in-out infinite;
+}
+
+@keyframes dd-swing {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+/* Line boil, like a hand-drawn GIF: each figure is drawn four times, each a
+   little differently, and shown one drawing at a time, so every line
+   wobbles in place. Without animation the first drawing stays. */
+.dd-boil > image + image {
+  visibility: hidden;
+}
+
+.dd-boil > image {
+  animation: dd-boil 640ms linear infinite;
+}
+
+.dd-boil > image:nth-child(2) {
+  animation-delay: -480ms;
+}
+
+.dd-boil > image:nth-child(3) {
+  animation-delay: -320ms;
+}
+
+.dd-boil > image:nth-child(4) {
+  animation-delay: -160ms;
+}
+
+.dd-scene:not(.is-live) .dd-boil > image {
+  animation: none;  /* a hidden scene holds still; its motion starts again when it comes on */
+}
+
+@keyframes dd-boil {
+  0%,
+  24.9% {
+    visibility: visible;
+  }
+  25%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+/* By day my eyes glance about: at you, over at the Hi, down at the cat, with
+   a blink. One look shows at a time; without animation I look at you. */
+.dd-look {
+  opacity: 0;
+  animation: 9s step-end infinite;
+}
+
+.dd-look-you {
+  opacity: 1;
+  animation-name: dd-look-you;
+}
+
+.dd-look-blink {
+  animation-name: dd-look-blink;
+}
+
+.dd-look-hi {
+  animation-name: dd-look-hi;
+}
+
+.dd-look-cat {
+  animation-name: dd-look-cat;
+}
+
+@keyframes dd-look-you {
+  0% { opacity: 1; }
+  33% { opacity: 0; }
+  35% { opacity: 1; }
+  55% { opacity: 0; }
+  70% { opacity: 1; }
+  82% { opacity: 0; }
+  94% { opacity: 1; }
+}
+
+@keyframes dd-look-blink {
+  0% { opacity: 0; }
+  33% { opacity: 1; }
+  35% { opacity: 0; }
+}
+
+@keyframes dd-look-hi {
+  0% { opacity: 0; }
+  55% { opacity: 1; }
+  70% { opacity: 0; }
+}
+
+@keyframes dd-look-cat {
+  0% { opacity: 0; }
+  82% { opacity: 1; }
+  94% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-notes image,
+  .dd-hooked image,
+  .dd-boil > image,
+  .dd-look,
+  .dd-scene * {
+    animation: none !important;
+  }
+}
+
+/* Phones see the middle of the drawing, from just left of the house to
+   just right of the clock (x 190 to 650 of 800), so the house, me, the
+   clock and the sun or moon all fit without scrolling. */
+@media (max-width: 700px) {
+  .doodle__svg {
+    width: calc(100% * 800 / 460);
+    max-width: none;
+    margin-left: calc(-100% * 190 / 460);
+  }
+}
+
 .site-footer {
   display: flex;
   justify-content: space-between;
@@ -1196,7 +1528,7 @@ section {
   background: #041124;
   color: #9fb4d0;
   font-size: 0.76rem;
-  font-weight: 800;
+  font-weight: 400;
   text-transform: uppercase;
 }
 
@@ -1223,41 +1555,6 @@ section {
   pointer-events: auto;
   transform: translateY(0);
 }
-
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 620ms ease,
-    transform 620ms ease;
-}
-
-.reveal.in-view {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal .timeline-row,
-.reveal .stack-card,
-.reveal .work-row {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 520ms ease,
-    transform 520ms ease;
-}
-
-.reveal.in-view .timeline-row,
-.reveal.in-view .stack-card,
-.reveal.in-view .work-row {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal.in-view > * > *:nth-child(1) { transition-delay: 60ms; }
-.reveal.in-view > * > *:nth-child(2) { transition-delay: 160ms; }
-.reveal.in-view > * > *:nth-child(3) { transition-delay: 260ms; }
-.reveal.in-view > * > *:nth-child(4) { transition-delay: 360ms; }
 
 @keyframes fade-up {
   from {
@@ -1311,7 +1608,7 @@ section {
   transform-origin: center;
   animation: about-field-drift 22s ease-in-out infinite alternate;
   opacity: 0.76;
-  will-change: transform, filter;
+  will-change: transform;
 }
 
 .intro::after {
@@ -1333,15 +1630,12 @@ section {
 @keyframes about-field-drift {
   0% {
     transform: translate3d(-2.5%, -1%, 0) scale(1.08) skewX(-0.45deg);
-    filter: saturate(0.98) contrast(1.01);
   }
   50% {
     transform: translate3d(1%, 0.8%, 0) scale(1.115) skewX(0.35deg);
-    filter: saturate(1.06) contrast(1.025);
   }
   100% {
     transform: translate3d(2.8%, -0.4%, 0) scale(1.09) skewX(-0.2deg);
-    filter: saturate(1.01) contrast(1.015);
   }
 }
 
@@ -1393,43 +1687,25 @@ section {
 
 /* ------------------------------------------------------------------ */
 /* GSAP motion layer                                                    */
-/* Additive only. The IntersectionObserver + .reveal system still owns  */
-/* every section's entrance, so content is never hidden by GSAP. This   */
-/* layer just adds the hero masthead, progress rail, timeline spine,    */
-/* and magnetic/parallax flourishes on top.                             */
+/* Without GSAP (or with reduced motion) every element is visible and   */
+/* still; the script only adds motion on top.                           */
 /* ------------------------------------------------------------------ */
+
+/* GSAP plays the hero entrance, so the CSS fallback entrance stands down. */
+.gsap-active .hero__copy,
+.gsap-active .hero__image {
+  animation: none;
+}
 
 .gsap-active .hero__image {
   will-change: transform;
 }
 
-
-/* GSAP owns the Selected Work domino reveal + hover motion. Rows stay
-   visible by default (fallback) so nothing hides if the script doesn't run. */
 .gsap-active .work-list {
   perspective: 1000px;
 }
 
-.gsap-active .reveal .work-row,
-.gsap-active .reveal.in-view .work-row {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-.gsap-active .work-row {
-  transition: background-color 220ms ease;
-}
-
-.gsap-active .work-row:hover {
-  padding-left: 0;
-}
-
-.gsap-active .work-row__arrow {
-  transition: none;
-}
-
-/* Masked, line-by-line word reveal for the hero headline. */
+/* Headings rise word by word out of a mask. */
 .word-mask {
   display: inline-block;
   overflow: hidden;
@@ -1457,16 +1733,6 @@ section {
   pointer-events: none;
 }
 
-/* Self-drawing spine for the experience timeline. */
-.gsap-active .timeline {
-  padding-left: 0;
-}
-
-.gsap-active .reveal .timeline-row,
-.gsap-active .reveal.in-view .timeline-row {
-  transition: border-color 220ms ease;
-}
-
 .experience {
   background-color: #ffffff;
   background-image:
@@ -1480,7 +1746,7 @@ section {
   margin-bottom: clamp(2rem, 5vw, 4rem);
   color: var(--navy);
   font-family: var(--font);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.08em;
 }
 
@@ -1496,7 +1762,7 @@ section {
   margin: 0;
   font-family: var(--font);
   font-size: clamp(2.75rem, 6vw, 5.25rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 0.94;
   letter-spacing: -0.045em;
 }
@@ -1505,7 +1771,7 @@ section {
   display: block;
   color: var(--blue);
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .experience-heading p {
@@ -1541,16 +1807,7 @@ section {
     transition-duration: 0.001ms !important;
   }
 
-  .reveal,
-  .reveal .timeline-row,
-  .reveal .stack-card,
-  .reveal .work-row {
-    opacity: 1;
-    transform: none;
-  }
-
-  .scroll-progress,
-  .timeline-line {
+  .scroll-progress {
     display: none;
   }
 }
@@ -1761,10 +2018,8 @@ section {
   border-block-color: rgba(255, 255, 255, 0.1);
 }
 
-.capabilities .section-label {
-  color: rgba(255, 255, 255, 0.7);
-}
-
+/* On the navy band the same blue is too dark to read, so it lightens. */
+.capabilities .section-label,
 .capabilities .section-label span {
   color: #78a7ff;
 }
@@ -1937,7 +2192,7 @@ section {
 
 h1 {
   font-size: var(--fs-hero);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.035em;
   line-height: 1.04;
 }
@@ -1948,13 +2203,13 @@ h1 {
 .capabilities h2,
 .section-title h2 {
   font-size: var(--fs-section);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: -0.032em;
 }
 
 .experience-heading h2 em {
-  font-weight: 700;
+  font-weight: 400;
 }
 
 /* Card and row titles. */
@@ -1964,7 +2219,7 @@ h1 {
 .about-copy h3,
 .film-slide__title {
   font-size: var(--fs-card);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.022em;
 }
@@ -1973,7 +2228,7 @@ h1 {
 .about-tag,
 .contact-link {
   font-size: var(--fs-sub);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.012em;
 }
 
@@ -1988,19 +2243,21 @@ h1 {
 .text-link,
 .site-footer {
   font-size: var(--fs-label);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.section-label,
-.experience .section-label,
 .work-row__number,
 .work-row__meta,
 .stack-card h3 {
   color: var(--muted);
 }
 
+/* Section labels ("01 Experience") wear the same blue as the Contact
+   label, number and word alike. */
+.section-label,
+.experience .section-label,
 .section-label span,
 .experience .section-label span {
   color: var(--blue);
@@ -2019,7 +2276,7 @@ p,
 
 .timeline-row time {
   font-size: var(--fs-label);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
